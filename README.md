@@ -1,7 +1,70 @@
-# Shinobi · ANSI layout study
+![Shinobi Clear Case · US ANSI · 92 keys · 760 solids · 2° incline](docs/cover.png)
 
-[Assembly](exports/Shinobi.step) · [Top outline](exports/parts/03_acrylic.dxf) · [Cap positions](exports/caps.csv)
+<p align="center">
+  <a href="exports/Shinobi.step"><b>Open STEP</b></a>　·　<a href="exports/parts/">Parts &amp; DXF</a>　·　<a href="exports/Fit-A4.pdf">Print at 1:1</a>　·　<a href="docs/DESIGN.ru.md">На русском</a>
+</p>
 
-Independent 313 × 235 mm concept with a provisional 3° incline. The 92 cap positions are estimated from TEX DIY photo 00 at 19.05 mm pitch, relative to the front left corner on the tilted plane. The plate and PCB are envelopes. No switches, mounts, ports or BLE cassette yet. Not for fabrication.
+## Keep the red dot. Lose the plastic shell.
 
-With Python 3.12, install `python -m pip install -r requirements.txt` and run `python cad/release.py` to overwrite the exports, reimport the 99 solids and check for overlaps.
+The **TEX Shinobi** has a layout worth keeping. This independent redesign puts its US ANSI key cluster and TrackPoint between two sheets of clear acrylic. A black wedge sets the typing angle without folding feet. The three mouse buttons give way to a continuous palm rest.
+
+The rear Bluetooth cassette slides out after removing two stops. The battery door stays accessible from below, so changing the two AA cells leaves the keyboard assembly intact.
+
+> **Digital prototype · physical fit pending.** The 2° incline is a design choice, not a measured factory angle. Before cutting, check the six mounts, long-key stabilizers, USB-C opening and Bluetooth interface against your donor.
+
+![Exploded view with material thicknesses from keycaps to base](docs/layers.png)
+
+## On the workbench
+
+| Component | Design dimensions | Files |
+| :--- | :--- | :--- |
+| Full assembly | 328 × 254.98 × 37.96 mm | [STEP](exports/Shinobi.step) · [Body index](exports/BOM.csv) |
+| Keycaps | 19.05 mm pitch · 16.65 mm mini rows | [STEP](exports/parts/caps.step) · [Coordinates](data/keymap.csv) |
+| Steel carrier | 14.05 mm MX openings · 6 mounts | [STEP](exports/parts/01_carrier.step) · [DXF](exports/parts/01_carrier.dxf) |
+| PCB mock-up | 284 × 153 mm · mechanical only | [STEP](exports/parts/02_board.step) · [DXF](exports/parts/02_board.dxf) |
+| Clear upper panel | 328 × 252 × 3 mm | [STEP](exports/parts/03_acrylic.step) · [DXF](exports/parts/03_acrylic.dxf) |
+| Clear base | 328 × 251.85 × 5 mm | [STEP](exports/parts/04_base.step) · [DXF](exports/parts/04_base.dxf) |
+| Wedge & hardware | 8.79 mm rise | [Rails](exports/parts/rails.step) · [Fasteners](exports/parts/fix.step) · [Mounts](exports/mounts.csv) |
+| Bluetooth cassette | 214 × 19.5 × 19 mm estimate | [Module](exports/parts/BLE.step) · [Dock](exports/parts/dock.step) · [Rear view](exports/views/rear.png) |
+
+![Switch and socket sides of the keyboard](docs/sides.png)
+
+## From a photograph to a switch grid
+
+The small function keys break the standard MX grid. Instead of stretching a single grid across the board, the model uses individual key outlines from the TEX vector layout. A mirrored underside photograph provides a second view of the switch positions.
+
+Fitting **86 shared centers** gave a mean residual of **0.214 mm** and a maximum of **0.734 mm**. Those numbers describe the alignment of the two sources, not machining tolerances.
+
+**Try paper first.** Print [five A3 sheets](exports/Fit-A3.pdf) or [ten tiled A4 sheets](exports/Fit-A4.pdf) at 100%. Check the 100 mm bar, align the crosses, then lay the donor plate over sheet 1. Sheet 5 shows keycap envelopes, not cutouts.
+
+<details>
+<summary><b>Geometry checks and their limits</b></summary>
+
+| Check | Result | Record |
+|---|---:|---|
+| STEP round trip | 760 / 760 solids | [Body index](exports/BOM.csv) |
+| Resting position | 0 clashes · 1,835 candidate pairs | [JSON](exports/checks/clash.json) |
+| Keys depressed 4 mm | 0 clashes · 662 candidate pairs | [JSON](exports/checks/press.json) |
+| Cassette removal, stops off | 0 obstructions in the modeled path | [JSON](exports/checks/slide.json) |
+
+The checks cover the two key positions and a simplified swept volume for the cassette. They do not model spring forces, flex, electrical behavior or wear.
+
+</details>
+
+## Rebuild locally
+
+Use Python 3.12 in a virtual environment. The committed [keymap](data/keymap.csv) is sufficient for an offline build after installing dependencies. Generators overwrite the corresponding exports.
+
+```sh
+python -m pip install -r requirements.txt
+python cad/release.py
+python cad/check.py
+python cad/check.py press
+python cad/test_dock.py
+```
+
+Check `collisions` in `exports/checks/clash.json` and `exports/checks/press.json` and the list in `exports/checks/slide.json`: all should be empty. These tests cover the modeled resting position, the 4 mm endpoint and a simplified removal path, not physical fit or durability. `cad/templates.py` and `cad/render.py` regenerate the PDFs and images; set `SHINOBI_FONT` to a Cyrillic-capable TTF on other platforms.
+
+## Sources
+
+Original TEX photographs and layout artwork are linked in [data/references.csv](data/references.csv), not bundled. Optional `cad/calibrate.py` regenerates the keymap using `data/ANSI.pdf` and `data/front.png` (resize `shi7.png` source proportionally to 1100 × 733, then mirror horizontally). Switch dimensions were cross-checked against [KiSwitch](https://github.com/kiswitch/kiswitch). This project is not affiliated with TEX.

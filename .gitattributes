@@ -1,0 +1,6 @@
+*.step binary
+*.dxf binary
+*.pdf binary
+*.png binary
+*.sc diff=solidcraft -text
+*.csv text eol=lf
