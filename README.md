@@ -8,7 +8,7 @@
 
 The **TEX Shinobi** has a layout worth keeping. This independent redesign puts its US ANSI key cluster and TrackPoint between two sheets of clear acrylic. A black wedge sets the typing angle without folding feet. The three mouse buttons give way to a continuous palm rest.
 
-The rear Bluetooth cassette slides out after removing two stops. The battery door stays accessible from below, so changing the two AA cells leaves the keyboard assembly intact.
+The rear Bluetooth cassette slides out after removing two stops. Both AA cells and the battery door belong to the cassette. The keyboard itself has no batteries or built-in rechargeable pack. In the current model, the cassette door is accessible from below.
 
 > **Digital prototype · physical fit pending.** The 2° incline is a design choice, not a measured factory angle. Before cutting, check the six mounts, long-key stabilizers, USB-C opening and Bluetooth interface against your donor.
 
