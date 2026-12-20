@@ -91,7 +91,7 @@ def interfaces():
     for key in ('Width','Depth'):
         same('BLE '+key,b['BLE'+key],c['Ble'+key],m[key.lower()])
     same('BLE gap',c['BleGap'],b['BLEGap'])
-    same('BLE slot start',c['BleSlotStart'],m['slot_start'])
+    same('BLE fork spacing', m['width']-2*m['fork_inset'],180)
 
 
 def check():
@@ -187,7 +187,8 @@ def views(stage):
     target.mkdir()
     for part, view, label in [('Shinobi','iso','assembly'), ('Shinobi','back','rear'),
                              ('Shinobi','bottom','underside'), ('Case/Chassis','iso','chassis'),
-                             ('Donor/Frame','top','frame'), ('BLE/Module','back','bluetooth')]:
+                             ('Donor/Frame','top','frame'), ('BLE/Module','back','bluetooth'),
+                             ('BLE/Module','iso','bluetooth-inside'), ('BLE/Module','bottom','bluetooth-forks')]:
         subprocess.run([CLI,'snapshot','--in',str(SRC/(part+'.sc')), '--view',view,
                         '--no-grid','--no-axes','--width','1600','--height','1000',
                         '--out',str(target/(label+'.png'))], check=True)

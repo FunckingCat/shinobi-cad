@@ -15,7 +15,7 @@ The original TEX Shinobi steel frame, PCB and TrackPoint sit in a one-piece prin
 | [Chassis](SRC/Case/Chassis.sc) | Printed structure, six seats, guides and ribs | [Parameters](docs/chassis-native.ru.md) |
 | [Top](SRC/Case/Top.sc) · [Bottom](SRC/Case/Bottom.sc) | Acrylic panels | [Panel dimensions](docs/panels-native.ru.md) |
 | [Frame](SRC/Donor/Frame.sc) | Donor steel, switch positions, stabilizers and mounts | [Frame dimensions](docs/panels-native.ru.md) |
-| [Bluetooth](SRC/BLE/Module.sc) | Rear cassette, 10 linked part designs | [Module](docs/ble-native.ru.md) |
+| [Bluetooth](SRC/BLE/Module.sc) | Rear cassette, 11 linked part designs | [Module](docs/ble-native.ru.md) |
 | [Keyboard](SRC/Donor/Keyboard.sc) · [Hardware](SRC/Hardware/Fasteners.sc) | Reusable reference solids including PCB, caps, switches and screws | [Parts map](docs/donor-native.ru.md) |
 
 | Chassis | Steel frame |

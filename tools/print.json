@@ -1,5 +1,5 @@
 {
-  "Chassis": {"bed_point_mm": [4, -38, 0], "quality": "fine"},
+  "Chassis": {"bed_point_mm": [77, -25, -1.65], "quality": "fine"},
   "Bottom": {"bed_point_mm": [4, -38, 0], "quality": "fine"},
   "Top": {"bed_point_mm": [4, -38, 2.25], "quality": "fine"}
 }

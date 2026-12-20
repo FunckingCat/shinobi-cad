@@ -27,8 +27,20 @@ def evaluate():
     moving = [i for i,k in enumerate(keys) if k.startswith(('Cap_', 'MX_stem'))]
     ble = [i for i,b in enumerate(source) if b['name'].split(' (')[0] in {
         'Shell','Battery','BatteryContact','Door','Radio','ControlPanel','PowerSwitch',
-        'PairButton','ConnectorTongue','ConnectorPad'}]
-    require(len(moving)==194 and len(ble)==32, f'Check motion groups: {len(moving)}, {len(ble)}')
+        'PairButton','Slider','ConnectorTongue','ConnectorPad'}]
+    require(len(moving)==194 and len(ble)==33, f'Check motion groups: {len(moving)}, {len(ble)}')
+    screws = [i for i,k in enumerate(keys) if k == 'Dock_screw']
+    require(len(screws)==2, 'Expected two BLE screws')
+    shell = solids[keys.index('Shell')]
+    for i,x in zip(sorted(screws,key=lambda n: source[n]['center_of_mass'][0]),(74,254)):
+        require(np.allclose(bounds[i].mean(axis=0)[:2],[x,-25]), 'BLE screw axis mismatch')
+        require(not shell.isInside((x,-25,2.8)), 'Blocked fork slot')
+        for side in (-1,1):
+            require(shell.isInside((x+side*2.7,-25,2.8)), 'Missing fork lip')
+            require(not shell.isInside((x+side*2.7,-25,1)), 'Blocked head recess')
+    for name,x,z in [('PairButton',79,10),('PowerSwitch',94.5,10)]:
+        require(np.allclose(bounds[keys.index(name)].mean(axis=0)[[0,2]],[x,z]), name)
+    require(np.allclose(bounds[keys.index('Shell')],[[59,-28.5,0],[269,1,18.8]]), 'BLE envelope')
     angle = next(p['value'] for p in model['params'] if p['name']=='seatAngle')
     def travel(indices, direction, steps, released=()):
         stationary = [i for i,k in enumerate(keys) if i not in indices and not k.startswith(released)]
@@ -53,7 +65,7 @@ def evaluate():
             print(results[-1], flush=True)
         return results
     result = {'bodies':len(solids), 'press':travel(moving,[0,sin(angle),-cos(angle)],[4]),
-              'slide':travel(ble,[0,1,0],range(0,33,2),('Dock_keeper','Dock_screw'))}
+              'slide':travel(ble,[0,1,0],range(0,33,2),('Dock_screw',))}
     target=OUT/'checks/motion.json'
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
