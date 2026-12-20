@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+/build/
 .env*
 ANSI.pdf
 front.png

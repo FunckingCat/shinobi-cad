@@ -51,6 +51,10 @@ The checks cover the two key positions and a simplified swept volume for the cas
 
 </details>
 
+## Working on the model
+
+Use [AGENTS.md](AGENTS.md) for the source map, coordinate systems and SolidCraft workflow. The assembly path stays the same across Git tags: `v1` is the 99-solid layout study; `v2` is the detailed assembly. Compare with `git diff --stat v1 v2`.
+
 ## Rebuild locally
 
 Use Python 3.12 in a virtual environment. The committed [keymap](data/keymap.csv) is sufficient for an offline build after installing dependencies. Generators overwrite the corresponding exports.
@@ -62,6 +66,8 @@ python cad/check.py
 python cad/check.py press
 python cad/test_dock.py
 ```
+
+With Make, use `make build` for exports, `make check` for geometry tests or `make all` for both plus PDFs and views. Optional SolidCraft CLI: `make inspect` and `make snapshot` write local results to `build/`.
 
 Check `collisions` in `exports/checks/clash.json` and `exports/checks/press.json` and the list in `exports/checks/slide.json`: all should be empty. These tests cover the modeled resting position, the 4 mm endpoint and a simplified removal path, not physical fit or durability. `cad/templates.py` and `cad/render.py` regenerate the PDFs and images; set `SHINOBI_FONT` to a Cyrillic-capable TTF on other platforms.
 
