@@ -5,3 +5,4 @@ opencv-python-headless==5.1.0.95
 pymupdf==2.3
 vtk==9.6.2
 pillow==13.0.0
+scipy==1.18.1

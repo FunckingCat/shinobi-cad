@@ -1,4 +1,4 @@
-part,X,T,diameter,bottom_T,centre_pillar_height
+part,X,T,diameter,bottom_T,seat_height
 carrier,16,27,3.3,26.36,16.363
 carrier,312,27,3.3,26.36,16.363
 carrier,94,180,3.3,179.453,11.02

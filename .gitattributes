@@ -1,4 +1,5 @@
 *.step binary
+*.stl binary
 *.dxf binary
 *.pdf binary
 *.png binary

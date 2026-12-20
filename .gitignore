@@ -10,6 +10,7 @@ alignment*.jpg
 shi*.png
 tex*.png
 ble*.png
+!exports/views/ble.png
 A3-*.png
 A4-*.png
 *-s.jpg

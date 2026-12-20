@@ -54,36 +54,27 @@ lid=lid.cut(poly(window,1,6).edges('|Z').fillet(1.05));lid=cut(lid,[pin(x,t,1,1.
 # In bottom coordinates the local inclined screw axes are shifted by z*sin(a).
 T=lambda t,z:t*ca+z*sa
 bot=box(164,D*ca/2,0,W,D*ca,5,4)
-bot=bot.cut(box(164,T(11,-18),-1,211,18,7,2)).cut(box(50.5,T(110,-10),-1,13,20,7,1))
-bot=cut(bot,[pin(x,t,-1,1.8,7) for x,t in bolts]+[pin(x,T(t,(5-Z+t*sa)/ca),-1,1.62,7) for x,t in mounts]);sheet('04_base',bot);add('base','PMMA',bot,G,True)
-def wedge(x,w,t1,t2):
- z=lambda t:Z+2.25/ca-t*tan(a)
- return wp('YZ').polyline([(-t1,5),(-t2,5),(-t2,z(t2)),(-t1,z(t1))]).close().extrude(w).translate((x,0,0))
-for j,(x,w,u,v) in enumerate([(0,11,.2,239),(317,11,.2,239),(0,328,239,D*ca),(11,44,.2,21.5),(273,44,.2,21.5)]):
- q=wedge(x,w,u,v)
- if j in [0,1,2]:
-  for xx,t in bolts:
-   if x<xx<x+w and u<t<v:q=q.cut(tilt(pin(xx,t,-2.95,2.1,7))).cut(pin(xx,t,4,2.1,6.1))
- if j==3:q=q.cut(tilt(box(42.3,11,-10.9,16,30,10,2)))
- if j in (3,4):
-  u=52.65 if j==3 else 278
-  def axial(y,r,h):return wp('XZ').center(u,14).circle(r).extrude(h).translate((0,y,0))
-  q=q.cut(axial(0,1.8,6.6))
-  add('dock','thread',axial(-.2,1.78,6).cut(axial(0,1.02,7)),B,True)
-  tab=box(u+(4.5 if j==3 else -5),-.7,10.5,15,1.8,7).cut(axial(2,1.18,5))
-  add('dock','keeper',tab,N,True)
-  add('dock','M2',axial(1.6,.99,7).union(axial(2.95,1.92,1.35)),M,True)
- add('rails','wedge'+str(j),q,K,True)
+import chassis
+# U-notch, open through the back edge. The cassette replaces the sheet here.
+notch = chassis.BLE_DEPTH + chassis.BLE_GAP
+bot=bot.cut(box(164,notch/2-2,-1,chassis.BLE_WIDTH+2*chassis.BLE_GAP,notch+4,7,.6)).cut(box(50.5,T(110,-10),-1,13,20,7,1))
+bot=cut(bot,[pin(x,t,-1,1.8,7) for x,t in bolts]);sheet('04_base',bot);add('bottom','PMMA',bot,G,True)
+base = chassis.build(box,pin,poly,tilt,mounts,bolts,W,D*ca)
+add('base','chassis',base,(.14,.19,.24),True)
+# Smooth screw cores only; threads mate with tapped holes in the base.
+for u,offset in [(52.65,4.5),(278,-5)]:
+ def axial(y,r,h):return wp('XZ').center(u,14).circle(r).extrude(h).translate((0,y,0))
+ tab=box(u+offset,-.9,10.5,15,1.8,7).cut(axial(2,1.18,5))
+ add('dock','keeper',tab,N,True)
+ add('dock','M2',axial(1.8,.77,7).union(axial(3.15,1.92,1.35)),M,True)
 for i,(x,t) in enumerate(bolts):
  for flat,z in [(False,5.25),(True,0)]:
   d=1 if flat else -1;z0=z if flat else z-7.5
-  screw=pin(x,t,z0,1.49,7.5).union(pin(x,t,z-1.55 if flat else z,2.85,1.55))
+  screw=pin(x,t,z0,1.21,7.5).union(pin(x,t,z-1.55 if flat else z,2.85,1.55))
   screw=screw.cut(wp().center(x,-t).polygon(6,2.35).extrude(1.2).translate((0,0,z-1.7 if flat else z+.55)))
-  add('fix','M3',screw,M,flat);add('fix','insert',pin(x,t,5 if flat else -2.75,2.05,5).cut(pin(x,t,4 if flat else -3,1.5,7)),B,flat)
-for i,(x,t) in enumerate(mounts):
- z=(5-Z+t*sa)/ca;tb=T(t,z);rr=3.55 if i<2 else 4.65
- foot=tilt(pin(x,t,z-1,rr,-.5-z)).cut(box(164,126,-5,400,320,10)).cut(tilt(pin(x,t,-6.7,1.26,6))).cut(pin(x,tb,4,1.26,5.5))
- add('fix','pillar',foot,B,True);add('fix','M2.5-top',pin(x,t,-6.4,1.24,6.4).union(pin(x,t,0,2.5,1.25)),M);add('fix','M2.5-base',pin(x,tb,0,1.24,9).union(pin(x,tb,-1.3,2.5,1.3)),M,True)
+  add('fix','M3',screw,M,flat)
+for x,t in mounts:
+ add('fix','M2.5-top',pin(x,t,-6.4,.99,6.4).union(pin(x,t,0,2.5,1.25)),M)
 for x in (25,303):
  for t in (33,230):add('feet','pad',box(x,t,-2,19,8,2,3.8),K,True)
 print('frame ok')

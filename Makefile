@@ -11,6 +11,7 @@ help:
 
 build:
 	$(PYTHON) cad/release.py
+	$(PYTHON) cad/test_chassis.py
 
 check:
 	$(PYTHON) cad/check.py
@@ -22,6 +23,7 @@ pdf:
 
 views:
 	$(PYTHON) cad/render.py
+	$(PYTHON) cad/figures.py
 
 all: build check views
 	$(MAKE) pdf

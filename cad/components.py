@@ -44,22 +44,27 @@ add('IO','MCU',box(170.5,142.3,-8.1,7.7,7.7,1.5,.45),N)
 add('IO','DIP',box(50.5,110,-10.3,9,15,3.7,.45),N)
 for i in range(6):add('IO','toggle',box(50.5,104+i*2.35,-11.1,3,1.3,.8),M)
 add('IO','typeC',box(42.3,27.7,-9.9,9.6,7.8,3.3,.55).cut(box(42.3,26,-9.38,8.6,7,2.26,.55)),M);add('IO','tongue',box(42.3,27,-8.5,6.5,5,.45),N)
-# Rear insertion bay. Removable shell sleeve and bottom lid, two inline AA.
-ble=box(164,11.3,-17.8,214,19.5,19,.9).cut(box(130,11.3,-19,115,16.3,18.7,.8)).cut(box(229,11.3,-19,79,16,18.7,.8))
-add('BLE','shell',ble,N)
-for x in [104,156]:add('BLE','AA',wp('YZ').center(-11.3,-8.6).circle(7.25).extrude(50.5).translate((x-25.25,0,0)),M)
-for x in [77.8,130,182.2]:add('BLE','contact',box(x,11.3,-14,1,9,11),B)
-add('BLE','door',box(130,11.3,-17.8,114.5,15.9,1.3,.8),K)
-add('BLE','radio',box(229,11.3,-12,77,14,1.2,.7),P)
-add('BLE','panel',box(229,11.3,-17.8,78.6,15.6,1.4,.7).cut(pin(252,11,-18,2.6,2)).cut(box(238,11,-18,9,5,2,.65)),K)
-add('BLE','on_off',box(240,11,-18.3,4,3.4,6.3),R);add('BLE','pair',pin(252,11,-18,2,6),N)
-add('BLE','edge',box(122,24.025,-8.95,43,5.95,2.35,.35),N)
+# Cassette service face is vertical, facing +Y. Rotate the internal layout
+# around X, not the mating PCB tongue. No keyboard tilt on the enclosure.
+def rear_face(q):
+ return q.rotate((0,0,0),(1,0,0),90).translate((0,-17.8,11.3+chassis.BLE_HEIGHT/2))
+def cassette(name,q,color):
+ add('BLE',name,rear_face(q),color,True)
+def cut_slots(q):
+ for x, sign in chassis.BLE_SIDES:
+  q=q.cut(box(x, chassis.SLOT_START+10, chassis.SLOT_Z-1.05, 2.8,20,2.1))
+ return q
+ble=box(164,11.3,-17.8,chassis.BLE_WIDTH,chassis.BLE_HEIGHT,chassis.BLE_DEPTH,.9)
+ble=ble.cut(box(130,11.3,-19,115,16.3,18.7,.8)).cut(box(229,11.3,-19,79,16,18.7,.8))
+add('BLE','shell',cut_slots(rear_face(ble)),N,True)
+for x in [104,156]:cassette('AA',wp('YZ').center(-11.3,-8.6).circle(7.25).extrude(50.5).translate((x-25.25,0,0)),M)
+for x in [77.8,130,182.2]:cassette('contact',box(x,11.3,-14,1,9,11),B)
+cassette('door',box(130,11.3,-17.8,114.5,15.9,1.3,.8),K)
+cassette('radio',box(229,11.3,-12,77,14,1.2,.7),P)
+cassette('panel',box(229,11.3,-17.8,78.6,15.6,1.4,.7).cut(pin(252,11,-18,2.6,2)).cut(box(238,11,-18,9,5,2,.65)),K)
+cassette('on_off',box(240,11,-18.3,4,3.4,6.3),R);cassette('pair',pin(252,11,-18,2,6),N)
+# Trim the inclined contact tongue at the flat front wall of the module.
+tongue=tilt(box(122,22.5,-8.95,43,9,2.35,.35)).cut(box(164,chassis.BLE_DEPTH-20,0,250,40,30))
+add('BLE','edge',tongue,N,True)
 for i in range(20):add('BLE','pad',box(103+2*i,23.5,-6.6,1.1,4,.2),B)
-for x in [56,272]:
- sign=1 if x<164 else -1
- rail=box(x-.05*sign,11,-18.55,1.9,20,20.8).union(box(x+1.9*sign,11,1.4,2.5,20,.85)).union(box(x+1.9*sign,11,-18.55,2.5,20,.55)).union(box(x+5*sign,21.4,-17.9,11,1,20.15).cut(box(x+6*sign,20.95,-18,11,.4,21)))
- add('dock','guide',tilt(rail).cut(box(164,125,-1,340,270,6)),N,True)
-for x in (70,155,240):
- q=box(x,202,-16,10,35,18.25,2)
- add('rails','palm',tilt(q).cut(box(164,125,-2,340,270,7)),N,True)
 print('parts',len(parts),Counter(g for g,*_ in parts))
