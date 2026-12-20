@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env*
+ANSI.pdf
+front.png
+alignment*.jpg
+shi*.png
+tex*.png
+ble*.png
+A3-*.png
+A4-*.png
+*-s.jpg
