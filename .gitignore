@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 /build/
+*.sc.bak
+*.sc.lock
+*.sc.autosave
 .env*
 ANSI.pdf
 front.png

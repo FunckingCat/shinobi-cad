@@ -1,0 +1,16 @@
+{
+  "budget_exceeded": false,
+  "budget_s": 900.0,
+  "checked": 717,
+  "count": 0,
+  "interferences": [],
+  "pairs_below_threshold": 0,
+  "pairs_candidate": 2303,
+  "pairs_cleared": 1669,
+  "pairs_excluded": 0,
+  "pairs_intersected": 634,
+  "pairs_not_checked": 0,
+  "skipped_pairs": 0,
+  "truncated": false,
+  "unchecked": []
+}

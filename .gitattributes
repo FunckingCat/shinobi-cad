@@ -3,5 +3,6 @@
 *.dxf binary
 *.pdf binary
 *.png binary
-*.sc diff=solidcraft -text
+*.sc diff=solidcraft -merge -text
+*.3mf binary
 *.csv text eol=lf

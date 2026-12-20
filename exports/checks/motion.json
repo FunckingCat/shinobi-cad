@@ -1,0 +1,97 @@
+{
+  "bodies": 717,
+  "press": [
+    {
+      "mm": 4,
+      "pairs": 754,
+      "clashes": []
+    }
+  ],
+  "slide": [
+    {
+      "mm": 0,
+      "pairs": 62,
+      "clashes": []
+    },
+    {
+      "mm": 2,
+      "pairs": 56,
+      "clashes": []
+    },
+    {
+      "mm": 4,
+      "pairs": 36,
+      "clashes": []
+    },
+    {
+      "mm": 6,
+      "pairs": 33,
+      "clashes": []
+    },
+    {
+      "mm": 8,
+      "pairs": 31,
+      "clashes": []
+    },
+    {
+      "mm": 10,
+      "pairs": 31,
+      "clashes": []
+    },
+    {
+      "mm": 12,
+      "pairs": 31,
+      "clashes": []
+    },
+    {
+      "mm": 14,
+      "pairs": 31,
+      "clashes": []
+    },
+    {
+      "mm": 16,
+      "pairs": 28,
+      "clashes": []
+    },
+    {
+      "mm": 18,
+      "pairs": 24,
+      "clashes": []
+    },
+    {
+      "mm": 20,
+      "pairs": 21,
+      "clashes": []
+    },
+    {
+      "mm": 22,
+      "pairs": 21,
+      "clashes": []
+    },
+    {
+      "mm": 24,
+      "pairs": 21,
+      "clashes": []
+    },
+    {
+      "mm": 26,
+      "pairs": 1,
+      "clashes": []
+    },
+    {
+      "mm": 28,
+      "pairs": 0,
+      "clashes": []
+    },
+    {
+      "mm": 30,
+      "pairs": 0,
+      "clashes": []
+    },
+    {
+      "mm": 32,
+      "pairs": 0,
+      "clashes": []
+    }
+  ]
+}

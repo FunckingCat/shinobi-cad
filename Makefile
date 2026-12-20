@@ -1,37 +1,31 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 SC ?= solidcraft-cli
-STEP ?= exports/Shinobi.step
+MODEL ?= SRC/Shinobi.sc
 VIEW ?= iso
-IMPORT_FLAGS ?=
+export SC
 
-.PHONY: help build check pdf views all inspect snapshot
+.PHONY: help build check views all inspect snapshot motion
 help:
-	@echo 'build: STEP, DXF and CSV | check: motion and clashes | pdf: fit sheets | views: PNG'
-	@echo 'all: regenerate and check | inspect / snapshot: SolidCraft (STEP=... VIEW=...)'
+	@echo 'Open SRC/Shinobi.sc in SolidCraft. Save parts and Update Links before checks.'
+	@echo 'check: link and fit audit | build: STEP, DXF, 3MF and BOM | views: PNG | all: check and publish'
 
 build:
-	$(PYTHON) cad/release.py
-	$(PYTHON) cad/test_chassis.py
+	$(PYTHON) tools/native.py export
 
-check:
-	$(PYTHON) cad/check.py
-	$(PYTHON) cad/check.py press
-	$(PYTHON) cad/test_dock.py
+check views:
+	$(PYTHON) tools/native.py $@
 
-pdf:
-	$(PYTHON) cad/templates.py
+motion:
+	$(PYTHON) tools/motion.py
 
-views:
-	$(PYTHON) cad/render.py
-	$(PYTHON) cad/figures.py
-
-all: build check views
-	$(MAKE) pdf
+all:
+	$(PYTHON) tools/native.py all
+	$(MAKE) motion
 
 inspect:
 	@mkdir -p build
-	$(SC) eval "$(STEP)" $(IMPORT_FLAGS) --json-out build/measure.json
+	$(SC) eval "$(MODEL)" --json-out build/measure.json
 
 snapshot:
 	@mkdir -p build
-	$(SC) snapshot --in "$(STEP)" --view "$(VIEW)" --no-grid --no-axes --out build/preview.png
+	$(SC) snapshot --in "$(MODEL)" --view "$(VIEW)" --no-grid --no-axes --out build/preview.png

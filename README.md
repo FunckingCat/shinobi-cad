@@ -1,83 +1,49 @@
-![Shinobi Clear Case · US ANSI · 92 keys · 717 solids · 2° incline](docs/cover.png)
+# Shinobi · US ANSI + TrackPoint
 
-<p align="center">
-  <a href="exports/Shinobi.step"><b>Open STEP</b></a>　·　<a href="exports/parts/">Parts &amp; DXF</a>　·　<a href="exports/Fit-A4.pdf">Print at 1:1</a>　·　<a href="docs/DESIGN.ru.md">На русском</a>
-</p>
+**Open [SRC/Shinobi.sc](SRC/Shinobi.sc) in SolidCraft.** Clone the repository or download the complete `SRC` folder. Opening the assembly alone loses the links to its parts. No Python or STEP import is needed to edit it.
 
-## Keep the red dot. Lose the plastic shell.
+[Как править модель](docs/SOLIDCRAFT.ru.md) · [Конструкция](docs/DESIGN.ru.md) · [Журнал решений](docs/CONCEPT.ru.md) · [Assembly STEP](exports/step/Shinobi.step)
 
-The **TEX Shinobi** has a layout worth keeping. This independent redesign puts its US ANSI key cluster and TrackPoint between two sheets of clear acrylic. One printed chassis sets the typing angle and supports the original steel frame on six integral seats. The three mouse buttons give way to a continuous palm rest.
+![SolidCraft assembly](exports/views/assembly.png)
 
-The rear Bluetooth cassette slides out after removing two stops. Both AA cells and the battery door belong to the cassette. The keyboard itself has no batteries or built-in rechargeable pack. The battery door, power switch and Pair button face the rear. The lower acrylic panel wraps around the cassette, leaving their undersides flush.
+The original TEX Shinobi steel frame, PCB and TrackPoint sit in a one-piece printed chassis between two flat acrylic panels. The removable Bluetooth module sits flush with the lower sheet. Its battery door, power switch and Pair button face the rear. This is a fit prototype, not a factory drawing. Measure the donor before cutting.
 
-> **Digital prototype · physical fit pending.** The 2° incline is a design choice, not a measured factory angle. Before cutting, check the six mounts, long-key stabilizers, USB-C opening and Bluetooth interface against your donor.
+## Edit the source, not a derivative
 
-![Printed chassis and steel frame with six mounting screws highlighted](docs/layers.png)
+| Source document | Purpose | Guide |
+| --- | --- | --- |
+| [Chassis](SRC/Case/Chassis.sc) | Printed structure, six seats, guides and ribs | [Parameters](docs/chassis-native.ru.md) |
+| [Top](SRC/Case/Top.sc) · [Bottom](SRC/Case/Bottom.sc) | Acrylic panels | [Panel dimensions](docs/panels-native.ru.md) |
+| [Frame](SRC/Donor/Frame.sc) | Donor steel, switch positions, stabilizers and mounts | [Frame dimensions](docs/panels-native.ru.md) |
+| [Bluetooth](SRC/BLE/Module.sc) | Rear cassette, 10 linked part designs | [Module](docs/ble-native.ru.md) |
+| [Keyboard](SRC/Donor/Keyboard.sc) · [Hardware](SRC/Hardware/Fasteners.sc) | Reusable reference solids including PCB, caps, switches and screws | [Parts map](docs/donor-native.ru.md) |
 
-## On the workbench
+| Chassis | Steel frame |
+| --- | --- |
+| ![Printed base](exports/views/chassis.png) | ![Steel frame](exports/views/frame.png) |
 
-**Fit prototype:** [Inspect the chassis](exports/parts/chassis.step) or [download the STL](exports/parts/chassis.stl). Check the six seats, threads and BLE side slots against the donor before cutting the panels. [Концепция и журнал примерок](docs/CONCEPT.ru.md).
+Save the edited part, run **Update Links** in each parent from the bottom up and save it. Repeated placements share a part. The four mechanical designs and the BLE parts have native histories; the other donor and hardware files contain editable imported solids without the original feature tree. Assembly constraints locate parts, not shared dimensions across independent files.
 
-| Component | Design dimensions | Files |
-| :--- | :--- | :--- |
-| Full assembly | 328 × 255.18 × 37.96 mm | [STEP](exports/Shinobi.step) · [Body index](exports/BOM.csv) |
-| Keycaps | 19.05 mm pitch · 16.65 mm mini rows | [STEP](exports/parts/caps.step) · [Coordinates](data/keymap.csv) |
-| Steel carrier | 14.05 mm MX openings · 6 mounts | [STEP](exports/parts/01_carrier.step) · [DXF](exports/parts/01_carrier.dxf) |
-| PCB mock-up | 284 × 153 mm · mechanical only | [STEP](exports/parts/02_board.step) · [DXF](exports/parts/02_board.dxf) |
-| Clear upper panel | 328 × 252 × 3 mm | [STEP](exports/parts/03_acrylic.step) · [DXF](exports/parts/03_acrylic.dxf) |
-| Clear lower panel | 328 × 251.85 × 5 mm | [STEP](exports/parts/04_base.step) · [DXF](exports/parts/04_base.dxf) |
-| Printed chassis | 328 × 251.85 × 21.05 mm | [STEP](exports/parts/chassis.step) · [STL](exports/parts/chassis.stl) · [Fasteners](exports/parts/fix.step) · [Mounts](exports/mounts.csv) |
-| Bluetooth cassette | 214 × 19 × 19.5 mm estimate | [Module](exports/parts/BLE.step) · [Dock](exports/parts/dock.step) · [Rear view](exports/views/rear.png) |
+## Verification and release
 
-![Rear controls and battery door](exports/views/rear.png)
-
-[Module face](exports/views/ble.png) · [Panel cutout from below](exports/views/notch.png) · [Exploded assembly](exports/views/exploded.png)
-
-![Switch and socket sides of the keyboard](docs/sides.png)
-
-## From a photograph to a switch grid
-
-The small function keys break the standard MX grid. Instead of stretching a single grid across the board, the model uses individual key outlines from the TEX vector layout. A mirrored underside photograph provides a second view of the switch positions.
-
-Fitting **86 shared centers** gave a mean residual of **0.214 mm** and a maximum of **0.734 mm**. Those numbers describe the alignment of the two sources, not machining tolerances.
-
-**Try paper first.** Print [five A3 sheets](exports/Fit-A3.pdf) or [ten tiled A4 sheets](exports/Fit-A4.pdf) at 100%. Check the 100 mm bar, align the crosses, then lay the donor plate over sheet 1. Sheet 5 shows keycap envelopes, not cutouts.
-
-<details>
-<summary><b>Geometry checks and their limits</b></summary>
-
-| Check | Result | Record |
-|---|---:|---|
-| STEP round trip | 717 / 717 solids | [Body index](exports/BOM.csv) |
-| Resting position | 0 clashes · 2,288 candidate pairs | [JSON](exports/checks/clash.json) |
-| Keys depressed 4 mm | 0 clashes · 856 candidate pairs | [JSON](exports/checks/press.json) |
-| Cassette removal, stops off | 0 obstructions in the modeled path | [JSON](exports/checks/slide.json) |
-
-The checks cover the two key positions and a simplified swept volume for the cassette. They do not model spring forces, flex, electrical behavior or wear.
-
-</details>
-
-## Working on the model
-
-Use [AGENTS.md](AGENTS.md) for the source map, coordinate systems and SolidCraft workflow. The assembly path stays the same across Git tags: `v1` is the 99-solid layout study; `v2` is the detailed assembly. Compare with `git diff --stat v1 v2`.
-
-## Rebuild locally
-
-Use Python 3.12 in a virtual environment. The committed [keymap](data/keymap.csv) is sufficient for an offline build after installing dependencies. Generators overwrite the corresponding exports.
+SolidCraft CLI and Python 3.12. `make check`, `make build` and `make views` need only the standard library and `solidcraft-cli` on PATH. The independent movement check uses OCCT via CadQuery; it does not generate any parts.
 
 ```sh
-python -m pip install -r requirements.txt
-python cad/release.py
-python cad/test_chassis.py
-python cad/check.py
-python cad/check.py press
-python cad/test_dock.py
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r tools/requirements.txt
+make all
 ```
 
-With Make, use `make build` for exports and STEP/STL checks, `make check` for geometry tests or `make all` for both plus PDFs and views. Optional SolidCraft CLI: `make inspect` and `make snapshot` write local results to `build/`.
+| Command | Output |
+| --- | --- |
+| `make check` | Audit links, history, degrees of freedom, shared interfaces and [all-body interference](exports/checks/interference.json) |
+| `make build` | [STEP](exports/step/), [DXF in mm](exports/cut/), [3MF](exports/print/), [component BOM](exports/reports/BOM.csv) |
+| `make views` | [SolidCraft snapshots](exports/views/) |
+| `make motion` | [4 mm key endpoint and sampled BLE travel](exports/checks/motion.json) on the current STEP after `make build` |
+| `make snapshot MODEL=SRC/Case/Chassis.sc VIEW=top` | Local `build/preview.png` |
 
-Check `collisions` in `exports/checks/clash.json` and `exports/checks/press.json` and the list in `exports/checks/slide.json`: all should be empty. These tests cover the modeled resting position, the 4 mm endpoint and a simplified removal path, not physical fit or durability. `cad/templates.py` and `cad/render.py` regenerate the PDFs and images; set `SHINOBI_FONT` to a Cyrillic-capable TTF on other platforms.
+[Print settings](tools/print.json) store the CAD mesh quality and bed-face pick, not a printer or material profile. The BOM counts model occurrences, not items to purchase. `make all` runs the full sequence. None of these commands overwrites `.sc` files.
 
-## Sources
+## Baseline
 
-Original TEX photographs and layout artwork are linked in [data/references.csv](data/references.csv), not bundled. Optional `cad/calibrate.py` regenerates the keymap using `data/ANSI.pdf` and `data/front.png` (resize `shi7.png` source proportionally to 1100 × 733, then mirror horizontally). Switch dimensions were cross-checked against [KiSwitch](https://github.com/kiswitch/kiswitch). This project is not affiliated with TEX.
+[`prototype/`](prototype/) preserves the accepted CadQuery study at `df62eda`, including the [original references](prototype/data/references.csv), [key grid](prototype/data/keymap.csv) and archival fit sheets. Its Python sources and images are not the current build. Historical tags `v1` and `v2` predate the monolithic chassis. Independent project, not affiliated with TEX.
