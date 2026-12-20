@@ -16,6 +16,8 @@ The rear Bluetooth cassette slides out after removing two stops. The battery doo
 
 ## On the workbench
 
+**Next prototype:** a 3D-printed frame between two flat acrylic panels. Fit the frame to the original keyboard assembly and Bluetooth module before ordering the panels. The files below describe the current model, not the new printable frame. [Концепция и журнал примерок](docs/CONCEPT.ru.md).
+
 | Component | Design dimensions | Files |
 | :--- | :--- | :--- |
 | Full assembly | 328 × 254.98 × 37.96 mm | [STEP](exports/Shinobi.step) · [Body index](exports/BOM.csv) |
